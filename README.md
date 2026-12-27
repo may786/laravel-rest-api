@@ -50,3 +50,7 @@ php artisan bagisto-maintenance:catalog-audit maintenance/bagisto/fixtures/curre
 php artisan bagisto-maintenance:migration-plan maintenance/bagisto/fixtures/current maintenance/bagisto/fixtures/incoming
 composer test
 ```
+
+## Versioned inventory REST API
+
+[Inventory API v1 documentation](docs/inventory-api.md) and [OpenAPI 3.0 contract](docs/inventory-openapi.json): seven original endpoints for product creation, filtering, details, metadata updates, soft archival, and an atomic stock movement ledger. Includes optimistic version checks, nonnegative stock validation and six dedicated feature test methods. The module uses an independent synthetic product catalog, not a live Bagisto database.
