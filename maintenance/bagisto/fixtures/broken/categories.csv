@@ -1,0 +1,4 @@
+code,name,parent
+A,Category A,B
+B,Category B,A
+C,Missing parent,UNKNOWN

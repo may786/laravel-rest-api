@@ -27,7 +27,7 @@ curl -H "Authorization: Bearer YOUR_LOCAL_TOKEN" -H "Accept: application/json" -
 | PATCH | /api/tasks/{id} | Partial update |
 | DELETE | /api/tasks/{id} | Delete |
 
-Responses use 201 for creation, 204 for deletion, 401 for missing/invalid tokens, 404 for missing tasks, and 422 for validation. This shared-token demo is not multi-user authentication. Production should use scoped identity, rate limits, HTTPS and monitoring. PHPUnit tests are included but could not be executed because PHP/Composer were unavailable.
+Responses use 201 for creation, 204 for deletion, 401 for missing/invalid tokens, 404 for missing tasks, and 422 for validation. This shared-token demo is not multi-user authentication. Production should use scoped identity, rate limits, HTTPS and monitoring. PHPUnit tests run in the GitHub Actions workflow; see the latest result in Actions.
 
 ## Continuous integration
 
@@ -40,3 +40,13 @@ composer test
 ```
 
 A configured workflow is not evidence that a run succeeded; check the Actions tab for the latest result. This repository is a portfolio demonstration, not a production deployment.
+
+## Bagisto / Laravel e-commerce maintenance projects
+
+[Maintenance toolkit, synthetic fixtures, and operational runbook](maintenance/bagisto/README.md): four original Laravel Artisan tools for catalog integrity, migration rehearsal, local media validation, and backup checks. Includes 14 regression/integration tests. These tools operate on normalized CSV snapshots, not Bagisto's live database, and make no changes to storefronts or backups.
+
+```sh
+php artisan bagisto-maintenance:catalog-audit maintenance/bagisto/fixtures/current --strict
+php artisan bagisto-maintenance:migration-plan maintenance/bagisto/fixtures/current maintenance/bagisto/fixtures/incoming
+composer test
+```

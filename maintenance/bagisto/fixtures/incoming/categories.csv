@@ -1,0 +1,5 @@
+code,name,parent
+HOME,Home,
+RUGS,Rugs and carpets,HOME
+RUNNERS,Runners,HOME
+NEW,New arrivals,HOME

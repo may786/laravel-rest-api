@@ -1,0 +1,5 @@
+sku,name,active,price_cents
+RUG-X,Duplicate one,1,100
+rug-x,Duplicate two,1,200
+RUG-Y,Negative price,1,-50
+RUG-Z,Missing references,1,900
