@@ -28,3 +28,15 @@ curl -H "Authorization: Bearer YOUR_LOCAL_TOKEN" -H "Accept: application/json" -
 | DELETE | /api/tasks/{id} | Delete |
 
 Responses use 201 for creation, 204 for deletion, 401 for missing/invalid tokens, 404 for missing tasks, and 422 for validation. This shared-token demo is not multi-user authentication. Production should use scoped identity, rate limits, HTTPS and monitoring. PHPUnit tests are included but could not be executed because PHP/Composer were unavailable.
+
+## Continuous integration
+
+[![CI](https://github.com/may786/laravel-rest-api/actions/workflows/ci.yml/badge.svg)](https://github.com/may786/laravel-rest-api/actions/workflows/ci.yml)
+
+The GitHub Actions workflow is configured for pushes, pull requests and manual runs. To reproduce the automated verification locally after satisfying the setup prerequisites:
+
+```sh
+composer test
+```
+
+A configured workflow is not evidence that a run succeeded; check the Actions tab for the latest result. This repository is a portfolio demonstration, not a production deployment.
